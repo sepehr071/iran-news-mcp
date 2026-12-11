@@ -3,7 +3,7 @@
 # iran-news-mcp: Iranian news MCP server for AI agents
 
 **Let your AI agent read Iranian news (اخبار ایران) from 10 Persian news sites.**<br>
-An unofficial, read-only MCP server over the public RSS feeds and article pages of [Mehr](https://www.mehrnews.com), [Khabaronline](https://www.khabaronline.ir), [Hamshahri](https://www.hamshahrionline.ir), [Tabnak](https://www.tabnak.ir), [Entekhab](https://www.entekhab.ir), [Asriran](https://www.asriran.com), [Zoomit](https://www.zoomit.ir), [Digiato](https://digiato.com), [Varzesh3](https://www.varzesh3.com) and [Khabarvarzeshi](https://www.khabarvarzeshi.com):<br>
+An unofficial, read-only MCP server over the public RSS feeds and article pages of [Mehr](https://www.mehrnews.com), [Khabaronline](https://www.khabaronline.ir), [Hamshahri](https://www.hamshahrionline.ir), [Tabnak](https://www.tabnak.ir), [Entekhab](https://www.entekhab.ir), [Asriran](https://www.asriran.com), [Zoomit](https://www.zoomit.ir), [Digiato](https://digiato.com), [Varzesh3](https://www.varzesh3.ir) and [Khabarvarzeshi](https://www.khabarvarzeshi.com):<br>
 latest headlines, a merged overview, keyword search and the full text of any story, from Claude, Cursor or Copilot.
 
 [![PyPI](https://img.shields.io/pypi/v/iran-news-mcp?color=2563eb)](https://pypi.org/project/iran-news-mcp/)
@@ -21,7 +21,7 @@ latest headlines, a merged overview, keyword search and the full text of any sto
 
 ## For AI agents
 
-- **What:** unofficial MCP server (model context protocol) for the RSS feeds and article pages of Mehr (mehrnews.com), Khabaronline (khabaronline.ir), Hamshahri (hamshahrionline.ir), Tabnak (tabnak.ir), Entekhab (entekhab.ir), Asriran (asriran.com), Zoomit (zoomit.ir), Digiato (digiato.com), Varzesh3 (varzesh3.com) and Khabarvarzeshi (khabarvarzeshi.com). Text is Persian. Each source has a `group`: `news`, `tech` or `sports`.
+- **What:** unofficial MCP server (model context protocol) for the RSS feeds and article pages of Mehr (mehrnews.com), Khabaronline (khabaronline.ir), Hamshahri (hamshahrionline.ir), Tabnak (tabnak.ir), Entekhab (entekhab.ir), Asriran (asriran.com), Zoomit (zoomit.ir), Digiato (digiato.com), Varzesh3 (varzesh3.ir) and Khabarvarzeshi (khabarvarzeshi.com). Text is Persian. Each source has a `group`: `news`, `tech` or `sports`.
 - **Install:** `uvx iran-news-mcp` or `claude mcp add iran-news -- uvx iran-news-mcp`. Transport: stdio. Needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (Python 3.10+).
 - **Auth:** none, no API key or account. Optional `IRAN_NEWS_MCP_PROXY` (HTTP proxy URL, or a comma-separated list); system proxy settings are ignored.
 - **Access:** read-only. It cannot log in or post, so no confirmation is needed before calling any tool.

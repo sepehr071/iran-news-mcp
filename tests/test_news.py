@@ -18,7 +18,7 @@ HOSTS = {
     "digiato": "digiato.com",
     "entekhab": "www.entekhab.ir",
     "asriran": "www.asriran.com",
-    "varzesh3": "www.varzesh3.com",
+    "varzesh3": "www.varzesh3.ir",
     "khabarvarzeshi": "www.khabarvarzeshi.com",
 }
 
@@ -84,7 +84,7 @@ async def test_latest_category_url_and_limit(client, feeds):
     [
         ("entekhab", "sports", "www.entekhab.ir/fa/rss/9"),
         ("asriran", "sports", "www.asriran.com/fa/rss/1/6"),
-        ("varzesh3", "sports", "www.varzesh3.com/rss/all"),
+        ("varzesh3", "sports", "www.varzesh3.ir/rss/all"),
         ("khabarvarzeshi", "sports", "www.khabarvarzeshi.com/rss"),
     ],
 )
@@ -103,7 +103,7 @@ async def test_source_without_the_category_is_skipped_in_latest_all(client, feed
 
 async def test_dateless_item_sorts_last(client, feeds):
     recent = format_datetime(datetime.now(timezone.utc) - timedelta(hours=1)).encode()  # stays fresh whenever run
-    feeds["www.varzesh3.com/rss/all"] = (
+    feeds["www.varzesh3.ir/rss/all"] = (
         b"<rss version='2.0'><channel><item><title>live</title><link>https://www.varzesh3.com/news/1</link></item>"
         b"<item><title>story</title><link>https://www.varzesh3.com/news/2</link>"
         b"<pubDate>" + recent + b"</pubDate></item></channel></rss>"
