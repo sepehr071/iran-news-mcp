@@ -42,7 +42,7 @@ HOSTS = {
     "digiato.com",
     "www.entekhab.ir",
     "www.asriran.com",
-    "www.varzesh3.com",
+    "www.varzesh3.ir",
     "www.khabarvarzeshi.com",
 }
 
@@ -162,6 +162,8 @@ async def fetch_page(url: str) -> bytes:
 
     One redirect to an allowed host is followed (short /news/<id> links redirect to the slug URL).
     """
+    if url.startswith("https://www.varzesh3.com/"):  # old feed links use the retired host
+        url = url.replace("https://www.varzesh3.com/", "https://www.varzesh3.ir/", 1)
     host = _host(url)
     r, content = await _get(url, host, PAGE_HEADERS)
     if 300 <= r.status_code < 400 and (loc := r.headers.get("location")):

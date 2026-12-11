@@ -181,8 +181,8 @@ SOURCES: dict[str, dict[str, Any]] = {
     "varzesh3": {
         "name": "Varzesh3 (ورزش سه)",
         "group": "sports",
-        "latest": "https://www.varzesh3.com/rss/all",
-        "cat": "https://www.varzesh3.com/rss/all",
+        "latest": "https://www.varzesh3.ir/rss/all",
+        "cat": "https://www.varzesh3.ir/rss/all",
         "cats": {"sports": ("", "ورزش")},
     },
     "khabarvarzeshi": {

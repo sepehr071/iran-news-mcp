@@ -108,10 +108,11 @@ async def test_one_redirect_is_followed(feeds):
     assert feeds.calls[-1].headers["accept"].startswith("text/html")
 
 
-async def test_new_hosts_and_varzesh3_308_redirect(feeds):
-    feeds["www.varzesh3.com/news/1"] = lambda req: httpx.Response(308, headers={"location": "/news/1/slug"})
-    feeds["www.varzesh3.com/news/1/slug"] = CMS_PAGE
-    assert await http.fetch_page("https://www.varzesh3.com/news/1") == CMS_PAGE
+@pytest.mark.parametrize("host", ["www.varzesh3.com", "www.varzesh3.ir"])
+async def test_new_hosts_and_varzesh3_308_redirect(feeds, host):
+    feeds["www.varzesh3.ir/news/1"] = lambda req: httpx.Response(308, headers={"location": "/news/1/slug"})
+    feeds["www.varzesh3.ir/news/1/slug"] = CMS_PAGE
+    assert await http.fetch_page(f"https://{host}/news/1") == CMS_PAGE
     feeds["www.entekhab.ir/p"] = CMS_PAGE
     assert await http.fetch_page("https://www.entekhab.ir/p") == CMS_PAGE
 
